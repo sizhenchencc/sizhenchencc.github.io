@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 548 292" width="548" height="292" fill="none">
+  <rect x="0" y="0" width="548" height="292" fill="#fbfbfa" fill-opacity="0.92" />
+  <!-- 三栏决策模块底框 -->
+  <rect x="16" y="16" width="158" height="260" rx="6" fill="#ffffff" stroke="#c9c8c3" stroke-width="1" />
+  <rect x="186" y="16" width="176" height="260" rx="6" fill="#f5f8ff" stroke="#1d4ed8" stroke-width="1.4" />
+  <rect x="374" y="16" width="158" height="260" rx="6" fill="#ffffff" stroke="#c9c8c3" stroke-width="1" />
+
+  <!-- 左栏：选定交互方式 -->
+  <text x="30" y="42" fill="#1d4ed8" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="600">01 · PICK LAYOUT</text>
+  <text x="30" y="68" fill="#171717" font-family="PingFang SC, -apple-system, system-ui, sans-serif" font-size="16" font-weight="600">选定交互方式</text>
+  <text x="30" y="96" fill="#5c5b57" font-family="PingFang SC, -apple-system, system-ui, sans-serif" font-size="12">从三种成熟做法中</text>
+  <text x="30" y="116" fill="#5c5b57" font-family="PingFang SC, -apple-system, system-ui, sans-serif" font-size="12">选定「画布钉点</text>
+  <text x="30" y="136" fill="#5c5b57" font-family="PingFang SC, -apple-system, system-ui, sans-serif" font-size="12">+ 右栏总表」</text>
+  <!-- 简明三选一勾选线稿 -->
+  <rect x="30" y="160" width="38" height="44" rx="4" fill="#f5f5f3" stroke="#d4d4d4" />
+  <rect x="75" y="160" width="38" height="44" rx="4" fill="#f5f5f3" stroke="#d4d4d4" />
+  <rect x="120" y="160" width="40" height="44" rx="4" fill="#eff4ff" stroke="#1d4ed8" stroke-width="1.5" />
+  <circle cx="140" cy="182" r="7" fill="#1d4ed8" />
+  <path d="M137 182L139.2 184.4L143.5 179.6" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="30" y="226" width="130" height="32" rx="5" fill="#171717" />
+  <text x="95" y="246" text-anchor="middle" fill="#ffffff" font-family="PingFang SC, -apple-system, system-ui, sans-serif" font-size="12" font-weight="600">✓ 已选第 3 种</text>
+
+  <!-- 中栏：冲突拍板 · 两样都留 -->
+  <text x="200" y="42" fill="#1d4ed8" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="600">02 · RESOLVE CONFLICT</text>
+  <text x="200" y="68" fill="#171717" font-family="PingFang SC, -apple-system, system-ui, sans-serif" font-size="16" font-weight="600">冲突拍板 · 两样都留</text>
+  <!-- 空间解法矢量图 -->
+  <rect x="200" y="88" width="148" height="106" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1" />
+  <rect x="208" y="96" width="88" height="90" rx="3" fill="#fafafa" stroke="#d4d4d4" />
+  <rect x="302" y="96" width="38" height="90" rx="3" fill="#eff4ff" stroke="#1d4ed8" stroke-width="1.3" />
+  <circle cx="234" cy="134" r="4.5" fill="#1d4ed8" />
+  <rect x="244" y="124" width="44" height="20" rx="3.5" fill="#171717" />
+  <line x1="308" y1="112" x2="334" y2="112" stroke="#1d4ed8" stroke-width="2.2" />
+  <line x1="308" y1="124" x2="330" y2="124" stroke="#94a3b8" stroke-width="2" />
+  <line x1="308" y1="136" x2="332" y2="136" stroke="#cbd5e1" stroke-width="2" />
+  <line x1="308" y1="148" x2="326" y2="148" stroke="#cbd5e1" stroke-width="2" />
+  <text x="200" y="218" fill="#404040" font-family="PingFang SC, -apple-system, system-ui, sans-serif" font-size="12">原位浮窗写完即收</text>
+  <text x="200" y="238" fill="#404040" font-family="PingFang SC, -apple-system, system-ui, sans-serif" font-size="12">总表放侧栏挤开页面</text>
+  <text x="200" y="259" fill="#1d4ed8" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="600">BOTH CONSTRAINTS KEPT</text>
+
+  <!-- 右栏：细节取舍（留/改/舍） -->
+  <text x="388" y="42" fill="#1d4ed8" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="600">03 · KEEP / ADAPT</text>
+  <text x="388" y="68" fill="#171717" font-family="PingFang SC, -apple-system, system-ui, sans-serif" font-size="16" font-weight="600">交互细节取舍</text>
+
+  <rect x="388" y="92" width="24" height="20" rx="3" fill="#171717" />
+  <text x="400" y="106" text-anchor="middle" fill="#ffffff" font-family="PingFang SC, -apple-system, system-ui, sans-serif" font-size="11" font-weight="600">留</text>
+  <text x="420" y="106" fill="#171717" font-family="PingFang SC, -apple-system, system-ui, sans-serif" font-size="12.5">点哪就在哪输入</text>
+
+  <rect x="388" y="132" width="24" height="20" rx="3" fill="#1d4ed8" />
+  <text x="400" y="146" text-anchor="middle" fill="#ffffff" font-family="PingFang SC, -apple-system, system-ui, sans-serif" font-size="11" font-weight="600">改</text>
+  <text x="420" y="146" fill="#171717" font-family="PingFang SC, -apple-system, system-ui, sans-serif" font-size="12.5">单点改框选区域</text>
+
+  <rect x="388" y="172" width="24" height="20" rx="3" fill="#171717" />
+  <text x="400" y="186" text-anchor="middle" fill="#ffffff" font-family="PingFang SC, -apple-system, system-ui, sans-serif" font-size="11" font-weight="600">留</text>
+  <text x="420" y="186" fill="#171717" font-family="PingFang SC, -apple-system, system-ui, sans-serif" font-size="12.5">右栏双向定位</text>
+
+  <rect x="388" y="212" width="24" height="20" rx="3" fill="#e5e5e5" />
+  <text x="400" y="226" text-anchor="middle" fill="#737373" font-family="PingFang SC, -apple-system, system-ui, sans-serif" font-size="11" font-weight="600">舍</text>
+  <text x="420" y="226" fill="#737373" font-family="PingFang SC, -apple-system, system-ui, sans-serif" font-size="12.5">多人回复与表情</text>
+</svg>
