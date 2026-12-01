@@ -268,7 +268,7 @@ Kit.page('fm02', (tl, pg) => {
     </div>
     <div class="f3-body">
       <div>
-        <div class="f3-meta"><span data-copy="fm03.P1.序"></span><span class="f3-pg" data-copy="fm03.P1.页"></span></div>
+        <div class="f3-meta"><span data-copy="fm03.P1.序"></span><a class="f3-demo-link" href="projects/glimmer.html" target="_blank" rel="noopener" aria-label="体验 Glimmer 原型（新标签页）">体验原型 <span aria-hidden="true">↗</span></a><span class="f3-pg" data-copy="fm03.P1.页"></span></div>
         <h3 class="f3-name" data-copy="fm03.P1.名"></h3>
         <p class="f3-desc" data-copy="fm03.P1.述"></p>
       </div>
@@ -298,7 +298,7 @@ Kit.page('fm02', (tl, pg) => {
     </div>
     <div class="f3-body">
       <div>
-        <div class="f3-meta"><span data-copy="fm03.P2.序"></span><span class="f3-pg" data-copy="fm03.P2.页"></span></div>
+        <div class="f3-meta"><span data-copy="fm03.P2.序"></span><a class="f3-demo-link" href="projects/spot.html" target="_blank" rel="noopener" aria-label="体验 Spot 原型（新标签页）">体验原型 <span aria-hidden="true">↗</span></a><span class="f3-pg" data-copy="fm03.P2.页"></span></div>
         <h3 class="f3-name" data-copy="fm03.P2.名"></h3>
         <p class="f3-desc" data-copy="fm03.P2.述"></p>
       </div>
@@ -344,7 +344,7 @@ Kit.page('fm02', (tl, pg) => {
     </div>
     <div class="f3-body">
       <div>
-        <div class="f3-meta"><span data-copy="fm03.P3.序"></span><span class="f3-pg" data-copy="fm03.P3.页"></span></div>
+        <div class="f3-meta"><span data-copy="fm03.P3.序"></span><a class="f3-demo-link" href="projects/riff.html" target="_blank" rel="noopener" aria-label="体验 Riff 原型（新标签页）">体验原型 <span aria-hidden="true">↗</span></a><span class="f3-pg" data-copy="fm03.P3.页"></span></div>
         <h3 class="f3-name" data-copy="fm03.P3.名"></h3>
         <p class="f3-desc" data-copy="fm03.P3.述"></p>
       </div>
@@ -364,7 +364,7 @@ Kit.page('fm02', (tl, pg) => {
     </div>
     <div class="f3-body">
       <div>
-        <div class="f3-meta"><span data-copy="fm03.P4.序"></span><span class="f3-pg" data-copy="fm03.P4.页"></span></div>
+        <div class="f3-meta"><span data-copy="fm03.P4.序"></span><a class="f3-demo-link" href="projects/dew.html" target="_blank" rel="noopener" aria-label="体验 Dew 原型（新标签页）">体验原型 <span aria-hidden="true">↗</span></a><span class="f3-pg" data-copy="fm03.P4.页"></span></div>
         <h3 class="f3-name" data-copy="fm03.P4.名"></h3>
         <p class="f3-desc" data-copy="fm03.P4.述"></p>
       </div>
@@ -415,7 +415,8 @@ Kit.page('fm02', (tl, pg) => {
         x.classList.toggle('is-engaged', i === idx);
       });
     });
-    c.addEventListener('click', () => {
+    c.addEventListener('click', (event) => {
+      if (event.target.closest('.f3-demo-link')) return;
       if (jumpTargets[idx]) jumpTo(jumpTargets[idx]);
     });
   });
