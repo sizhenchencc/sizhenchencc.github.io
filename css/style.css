@@ -2562,12 +2562,6 @@ html.pf-list .deck-bar, html.pf-list .deck-hint { display: none !important; }
   display: flex; align-items: center; justify-content: space-between;
   font-size: 15px; line-height: 1.4; color: #86868b;
 }
-.f3-demo-link {
-  color: #f5f5f7; font-weight: 600; white-space: nowrap;
-  text-decoration: underline; text-underline-offset: .2em;
-}
-.f3-demo-link:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-html.print .f3-demo-link { display: none; }
 .f3-pg { font-variant-numeric: tabular-nums; font-weight: 600; color: #f5f5f7; }
 .cv[data-style="apple"] .f3-name {
   margin: 12px 0 0; font-size: 32px; line-height: 1.2; font-weight: 600; color: #f5f5f7;
