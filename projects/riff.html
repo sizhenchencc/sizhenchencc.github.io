@@ -3847,15 +3847,6 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
 
   const style = document.createElement('style');
   style.textContent = `
-    .rf-ds-fab {
-      position: fixed; right: 20px; bottom: 20px; z-index: 950;
-      height: 34px; padding: 0 14px; border-radius: var(--rf-radii-pill);
-      border: 1px solid var(--rf-border-subtle); background: var(--rf-surface-card);
-      color: var(--rf-text-primary); font: 500 var(--rf-type-meta)/1 var(--rf-p-font-sans);
-      box-shadow: 0 6px 20px rgba(0,0,0,0.08); cursor: pointer;
-      display: inline-flex; align-items: center; gap: 7px;
-    }
-    .rf-ds-fab i { width: 7px; height: 7px; border-radius: 50%; background: var(--rf-status-approved); }
     .rf-ds-modal {
       position: fixed; inset: 0; z-index: 1200; display: none; flex-direction: column;
       background: var(--rf-surface-canvas); color: var(--rf-text-primary);
@@ -3922,14 +3913,7 @@ function(a,b,c){if(!Vd(b))throw Error(m(200));return Wd(null,a,b,!1,c)};Q.unmoun
   modal.className = 'rf-ds-modal';
   document.body.appendChild(modal);
 
-  if (!window.__RIFF_DS_STANDALONE__) {
-    const fab = document.createElement('button');
-    fab.type = 'button';
-    fab.className = 'rf-ds-fab';
-    fab.innerHTML = '<i></i><span>规则与规范</span>';
-    fab.onclick = () => { st.open = true; render(); };
-    document.body.appendChild(fab);
-  }
+  // 产品页面不放设计规范入口：在网址后加 ?ds=1 打开
 
   function buildNextRules() {
     if (st.choice === 'keep') {

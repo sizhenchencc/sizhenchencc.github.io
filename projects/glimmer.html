@@ -5935,19 +5935,6 @@ void main(){
   const REPORT = DATA.report || { ok: true, summary: {}, contrast: [] };
 
   const css = `
-    .gl-ds-trigger {
-      position: fixed; left: 16px; bottom: 16px; z-index: 900;
-      display: inline-flex; align-items: center; gap: 7px;
-      height: 32px; padding: 0 12px; border-radius: var(--gl-radii-pill);
-      border: 1px solid var(--gl-border-subtle);
-      background: var(--gl-surface-glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-      color: var(--gl-text-primary); font: 500 var(--gl-type-caption)/1 var(--gl-p-font-sans);
-      cursor: pointer; box-shadow: var(--gl-elevation-float);
-      transition: transform var(--gl-p-motion-durFast) var(--gl-p-motion-easeOut), opacity var(--gl-p-motion-durFast) ease;
-    }
-    .gl-ds-trigger:hover { transform: translateY(-1px); }
-    .gl-ds-trigger .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gl-status-success); }
-
     .gl-ds-overlay {
       position: fixed; inset: 0; z-index: 1200;
       background: var(--gl-surface-canvas); color: var(--gl-text-primary);
@@ -6143,16 +6130,10 @@ void main(){
     pfRefOpen: false
   };
 
-  const trigger = document.createElement('button');
-  trigger.className = 'gl-ds-trigger';
-  trigger.type = 'button';
-  trigger.innerHTML = `<i class="dot"></i><span>设计系统 v${RULES.version || '1.0.0'}</span>`;
-  trigger.onclick = () => { state.open = true; render(); };
-
   const overlay = document.createElement('div');
   overlay.className = 'gl-ds-overlay';
   document.body.appendChild(overlay);
-  if (!window.__GLIMMER_DS_STANDALONE__) document.body.appendChild(trigger);
+  // 产品页面不放设计规范入口：在网址后加 ?ds=1 打开
 
   function toggleTheme() {
     const isDark = document.documentElement.dataset.theme === 'dark';
