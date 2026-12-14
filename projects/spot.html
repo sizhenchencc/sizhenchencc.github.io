@@ -182,6 +182,33 @@
   --ease: var(--spot-p-motion-easeOut);
   --dur-fast: var(--spot-p-motion-durFast);
   --dur-mid: var(--spot-p-motion-durMid);
+
+  /* Existing Spot controls consume these aliases in both themes. */
+  --kx-canvas: var(--spot-surface-canvas);
+  --kx-surface: var(--spot-surface-panel);
+  --kx-well: var(--spot-surface-subtle);
+  --kx-hover: var(--spot-surface-hover);
+  --kx-sel: var(--spot-status-selectionSoft);
+  --kx-ink: var(--spot-text-primary);
+  --kx-ink-2: var(--spot-text-secondary);
+  --kx-muted: var(--spot-text-secondary);
+  --kx-faint: var(--spot-text-muted);
+  --kx-hair: var(--spot-border-subtle);
+  --kx-hair-2: var(--spot-border-strong);
+  --kx-primary: var(--spot-action-primary-bg);
+  --kx-primary-hover: var(--spot-action-primary-hover);
+  --kx-on-primary: var(--spot-action-primary-fg);
+  --kx-accent: var(--spot-status-selection);
+  --kx-snap: var(--spot-status-selection);
+  --kx-snap-bg: var(--spot-status-selectionSoft);
+  --kx-ok: var(--spot-status-success);
+  --kx-ok-bg: var(--spot-status-successSoft);
+  --kx-danger: var(--spot-status-danger);
+  --kx-danger-bg: var(--spot-status-dangerSoft);
+  --kx-bar-h: var(--spot-p-shell-topbarHeight);
+  --kx-rail-w: var(--spot-p-shell-railWidth);
+  --shadow-card: 0 0 0 1px var(--kx-hair), var(--spot-elevation-sm);
+  --shadow-pop: 0 0 0 1px var(--kx-hair-2), var(--spot-elevation-lg);
 }
 
 :root[data-theme="dark"] {
@@ -3470,7 +3497,7 @@ KX.icons = {
         return;
       }
       if (act === 'sample-img') {
-        popoverCtx.imgUrl = 'site/img/goal-ux.jpg';
+        popoverCtx.imgUrl = window.__vfsURL ? window.__vfsURL('site/img/goal-ux.jpg') : 'site/img/goal-ux.jpg';
         popoverCtx.imgName = '柏林工作台实拍.jpg';
         popoverCtx.imgMode = popoverCtx.imgMode || 'replace';
         renderPopover();
