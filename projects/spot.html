@@ -38,90 +38,196 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>改稿台 · 藏藏 · 今天</title>
 <style>
-/* 改稿台 · 视觉基础变量（与设计工作台 clean 皮肤 + Vercel 量表同源）
-   浅灰底 #FAFAFA、纯白 1px 细描边卡片、黑色主按钮 #171717、平滑圆角 8-10 / 12 / 16 */
+/* ==========================================================================
+   Spot · 改稿台 · Design Tokens (自动编译产物，勿直接手改)
+   单一真源：design-system/tokens/*.tokens.json (W3C DTCG 2025.10)
+   版本：v1.0.0 · 命名空间：--spot-*
+   ========================================================================== */
+
 :root {
-  --font: system-ui, "PingFang SC", sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  /* --- 1. Primitive 基础标尺 --- */
+  --spot-p-color-white: #ffffff;
+  --spot-p-color-gray-50: #fafafa;
+  --spot-p-color-gray-100: #f4f4f5;
+  --spot-p-color-gray-200: #e4e4e7;
+  --spot-p-color-gray-500: #71717a;
+  --spot-p-color-gray-600: #52525b;
+  --spot-p-color-gray-800: #27272a;
+  --spot-p-color-gray-900: #171717;
+  --spot-p-color-gray-950: #0f0f10;
+  --spot-p-color-alpha-lineLight: rgba(23, 23, 23, 0.09);
+  --spot-p-color-alpha-lineLightStrong: rgba(23, 23, 23, 0.16);
+  --spot-p-color-alpha-lineDark: rgba(255, 255, 255, 0.1);
+  --spot-p-color-alpha-lineDarkStrong: rgba(255, 255, 255, 0.2);
+  --spot-p-color-alpha-white72: rgba(255, 255, 255, 0.76);
+  --spot-p-color-alpha-white52: rgba(255, 255, 255, 0.54);
+  --spot-p-color-blue-400: #60a5fa;
+  --spot-p-color-blue-600: #1d6fe8;
+  --spot-p-color-blue-softLight: rgba(29, 111, 232, 0.10);
+  --spot-p-color-blue-softDark: rgba(96, 165, 250, 0.16);
+  --spot-p-color-green-400: #4ade80;
+  --spot-p-color-green-600: #15803d;
+  --spot-p-color-green-softLight: rgba(21, 128, 61, 0.10);
+  --spot-p-color-green-softDark: rgba(74, 222, 128, 0.16);
+  --spot-p-color-amber-400: #fbbf24;
+  --spot-p-color-amber-600: #b45309;
+  --spot-p-color-amber-softLight: rgba(180, 83, 9, 0.10);
+  --spot-p-color-amber-softDark: rgba(251, 191, 36, 0.16);
+  --spot-p-color-red-400: #f87171;
+  --spot-p-color-red-600: #dc2626;
+  --spot-p-color-red-softLight: rgba(220, 38, 38, 0.10);
+  --spot-p-color-red-softDark: rgba(248, 113, 113, 0.16);
+  --spot-p-font-sans: system-ui, -apple-system, "PingFang SC", sans-serif;
+  --spot-p-font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+  --spot-p-fontSize-title: 14px;
+  --spot-p-fontSize-body: 13px;
+  --spot-p-fontSize-meta: 12px;
+  --spot-p-fontSize-micro: 11px;
+  --spot-p-radius-xs: 4px;
+  --spot-p-radius-sm: 6px;
+  --spot-p-radius-md: 8px;
+  --spot-p-radius-lg: 12px;
+  --spot-p-radius-xl: 16px;
+  --spot-p-radius-pill: 9999px;
+  --spot-p-shell-topbarHeight: 44px;
+  --spot-p-shell-railWidth: 332px;
+  --spot-p-motion-durFast: 140ms;
+  --spot-p-motion-durMid: 220ms;
+  --spot-p-motion-easeOut: cubic-bezier(0.16, 1, 0.3, 1);
+  --spot-p-shadow-smLight: 0 1px 2px rgba(23,23,23,0.05);
+  --spot-p-shadow-mdLight: 0 6px 20px rgba(23,23,23,0.08), 0 1px 3px rgba(23,23,23,0.04);
+  --spot-p-shadow-lgLight: 0 16px 40px rgba(23,23,23,0.14), 0 2px 8px rgba(23,23,23,0.06);
+  --spot-p-shadow-smDark: 0 1px 2px rgba(0,0,0,0.35);
+  --spot-p-shadow-mdDark: 0 8px 24px rgba(0,0,0,0.45);
+  --spot-p-shadow-lgDark: 0 18px 44px rgba(0,0,0,0.6);
 
-  /* 浅色模式 */
-  --kx-canvas: #fafafa;
-  --kx-surface: #ffffff;
-  --kx-well: #f2f2f2;
-  --kx-hover: rgba(0, 0, 0, 0.045);
-  --kx-sel: #ebebeb;
-  --kx-ink: #171717;
-  --kx-ink-2: #404040;
-  --kx-muted: #5a5a5a;
-  --kx-faint: #737373;
-  --kx-hair: rgba(0, 0, 0, 0.08);
-  --kx-hair-2: rgba(0, 0, 0, 0.14);
-  --kx-primary: #171717;
-  --kx-primary-hover: #383838;
-  --kx-on-primary: #ffffff;
-
-  /* 语义状态色（高亮与选区统一采用 Figma 天蓝色 #0D99FF） */
-  --kx-accent: #0d99ff;
-  --kx-accent-ink: #0c8ce9;
-  --kx-snap: #0d99ff;
-  --kx-snap-bg: rgba(13, 153, 255, 0.06);
-  --kx-ok: #297a3a;
-  --kx-ok-bg: rgba(41, 122, 58, 0.10);
-  --kx-warn: #9a6700;
-  --kx-warn-bg: rgba(154, 103, 0, 0.10);
-  --kx-danger: #cb2a2f;
-  --kx-danger-bg: rgba(203, 42, 47, 0.09);
-
-  /* 圆角：控件 8-10 / 卡片 12 / 浮层 16 */
-  --r-xs: 6px;
-  --r-sm: 8px;
-  --r-md: 10px;
-  --r-lg: 12px;
-  --r-xl: 16px;
-  --r-pill: 999px;
-
-  /* 阴影（浮层才有淡投影） */
-  --shadow-card: 0 0 0 1px var(--kx-hair), 0 1px 2px rgba(0, 0, 0, 0.03);
-  --shadow-pop: 0 0 0 1px var(--kx-hair-2), 0 6px 18px -4px rgba(0, 0, 0, 0.08), 0 18px 36px -10px rgba(0, 0, 0, 0.10);
-
-  /* 壳层几何 */
-  --kx-bar-h: 44px;
-  --kx-rail-w: 368px;
-  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  /* --- 2. Semantic 语义角色（默认模式：light） --- */
   color-scheme: light;
+  --spot-surface-canvas: var(--spot-p-color-gray-50);
+  --spot-surface-panel: var(--spot-p-color-white);
+  --spot-surface-subtle: var(--spot-p-color-gray-100);
+  --spot-surface-hover: var(--spot-p-color-gray-200);
+  --spot-text-primary: var(--spot-p-color-gray-900);
+  --spot-text-secondary: var(--spot-p-color-gray-600);
+  --spot-text-muted: var(--spot-p-color-gray-500);
+  --spot-text-onAccent: var(--spot-p-color-white);
+  --spot-border-subtle: var(--spot-p-color-alpha-lineLight);
+  --spot-border-strong: var(--spot-p-color-alpha-lineLightStrong);
+  --spot-action-primary-bg: var(--spot-p-color-gray-900);
+  --spot-action-primary-hover: var(--spot-p-color-gray-800);
+  --spot-action-primary-fg: var(--spot-p-color-white);
+  --spot-status-selection: var(--spot-p-color-blue-600);
+  --spot-status-selectionSoft: var(--spot-p-color-blue-softLight);
+  --spot-status-success: var(--spot-p-color-green-600);
+  --spot-status-successSoft: var(--spot-p-color-green-softLight);
+  --spot-status-warning: var(--spot-p-color-amber-600);
+  --spot-status-warningSoft: var(--spot-p-color-amber-softLight);
+  --spot-status-danger: var(--spot-p-color-red-600);
+  --spot-status-dangerSoft: var(--spot-p-color-red-softLight);
+  --spot-type-title: var(--spot-p-fontSize-title);
+  --spot-type-body: var(--spot-p-fontSize-body);
+  --spot-type-meta: var(--spot-p-fontSize-meta);
+  --spot-type-micro: var(--spot-p-fontSize-micro);
+  --spot-radii-xs: var(--spot-p-radius-xs);
+  --spot-radii-sm: var(--spot-p-radius-sm);
+  --spot-radii-md: var(--spot-p-radius-md);
+  --spot-radii-lg: var(--spot-p-radius-lg);
+  --spot-radii-xl: var(--spot-p-radius-xl);
+  --spot-radii-pill: var(--spot-p-radius-pill);
+  --spot-elevation-sm: var(--spot-p-shadow-smLight);
+  --spot-elevation-md: var(--spot-p-shadow-mdLight);
+  --spot-elevation-lg: var(--spot-p-shadow-lgLight);
+
+  /* --- 3. Component 组件契约 --- */
+  --spot-c-overlay-pinSize: 22px;
+  --spot-c-overlay-boxRadius: var(--spot-p-radius-md);
+  --spot-c-composer-width: 296px;
+  --spot-c-composer-radius: var(--spot-p-radius-lg);
+  --spot-c-validator-radius: var(--spot-p-radius-lg);
+
+  /* --- 兼容映射（指向正式语义 Token，不另存独立数值） --- */
+  --font: var(--spot-p-font-sans);
+  --font-mono: var(--spot-p-font-mono);
+  --canvas-bg: var(--spot-surface-canvas);
+  --surface: var(--spot-surface-panel);
+  --surface-2: var(--spot-surface-subtle);
+  --surface-3: var(--spot-surface-hover);
+  --ink: var(--spot-text-primary);
+  --ink-2: var(--spot-text-secondary);
+  --ink-3: var(--spot-text-muted);
+  --hair: var(--spot-border-subtle);
+  --hair-2: var(--spot-border-strong);
+  --btn-bg: var(--spot-action-primary-bg);
+  --btn-fg: var(--spot-action-primary-fg);
+  --btn-hover: var(--spot-action-primary-hover);
+  --accent: var(--spot-status-selection);
+  --accent-soft: var(--spot-status-selectionSoft);
+  --ok: var(--spot-status-success);
+  --ok-soft: var(--spot-status-successSoft);
+  --warn: var(--spot-status-warning);
+  --warn-soft: var(--spot-status-warningSoft);
+  --err: var(--spot-status-danger);
+  --err-soft: var(--spot-status-dangerSoft);
+  --r-xs: var(--spot-radii-xs);
+  --r-sm: var(--spot-radii-sm);
+  --r-md: var(--spot-radii-md);
+  --r-lg: var(--spot-radii-lg);
+  --r-xl: var(--spot-radii-xl);
+  --r-pill: var(--spot-radii-pill);
+  --bar-h: var(--spot-p-shell-topbarHeight);
+  --rail-w: var(--spot-p-shell-railWidth);
+  --sh-sm: var(--spot-elevation-sm);
+  --sh-md: var(--spot-elevation-md);
+  --sh-lg: var(--spot-elevation-lg);
+  --ease: var(--spot-p-motion-easeOut);
+  --dur-fast: var(--spot-p-motion-durFast);
+  --dur-mid: var(--spot-p-motion-durMid);
 }
 
 :root[data-theme="dark"] {
-  --kx-canvas: #141414;
-  --kx-surface: #1c1c1c;
-  --kx-well: rgba(255, 255, 255, 0.07);
-  --kx-hover: rgba(255, 255, 255, 0.05);
-  --kx-sel: rgba(255, 255, 255, 0.10);
-  --kx-ink: #ececec;
-  --kx-ink-2: #d0d0d0;
-  --kx-muted: #a6a6a6;
-  --kx-faint: #8a8a8a;
-  --kx-hair: rgba(255, 255, 255, 0.08);
-  --kx-hair-2: rgba(255, 255, 255, 0.15);
-  --kx-primary: #ececec;
-  --kx-primary-hover: #d4d4d4;
-  --kx-on-primary: #0e0e0e;
-
-  --kx-accent: #38a8ff;
-  --kx-accent-ink: #5cb8ff;
-  --kx-snap: #38a8ff;
-  --kx-snap-bg: rgba(56, 168, 255, 0.10);
-  --kx-ok: #4ac26b;
-  --kx-ok-bg: rgba(74, 194, 107, 0.14);
-  --kx-warn: #e0a82e;
-  --kx-warn-bg: rgba(224, 168, 46, 0.14);
-  --kx-danger: #ff5c55;
-  --kx-danger-bg: rgba(255, 92, 85, 0.14);
-
-  --shadow-card: 0 0 0 1px var(--kx-hair);
-  --shadow-pop: 0 0 0 1px var(--kx-hair-2), 0 12px 32px -6px rgba(0, 0, 0, 0.65);
   color-scheme: dark;
+  --spot-surface-canvas: var(--spot-p-color-gray-950);
+  --spot-surface-panel: var(--spot-p-color-gray-900);
+  --spot-surface-subtle: var(--spot-p-color-gray-800);
+  --spot-surface-hover: var(--spot-p-color-gray-800);
+  --spot-text-primary: var(--spot-p-color-white);
+  --spot-text-secondary: var(--spot-p-color-alpha-white72);
+  --spot-text-muted: var(--spot-p-color-alpha-white52);
+  --spot-text-onAccent: var(--spot-p-color-gray-950);
+  --spot-border-subtle: var(--spot-p-color-alpha-lineDark);
+  --spot-border-strong: var(--spot-p-color-alpha-lineDarkStrong);
+  --spot-action-primary-bg: var(--spot-p-color-white);
+  --spot-action-primary-hover: var(--spot-p-color-gray-200);
+  --spot-action-primary-fg: var(--spot-p-color-gray-950);
+  --spot-status-selection: var(--spot-p-color-blue-400);
+  --spot-status-selectionSoft: var(--spot-p-color-blue-softDark);
+  --spot-status-success: var(--spot-p-color-green-400);
+  --spot-status-successSoft: var(--spot-p-color-green-softDark);
+  --spot-status-warning: var(--spot-p-color-amber-400);
+  --spot-status-warningSoft: var(--spot-p-color-amber-softDark);
+  --spot-status-danger: var(--spot-p-color-red-400);
+  --spot-status-dangerSoft: var(--spot-p-color-red-softDark);
+  --spot-type-title: var(--spot-p-fontSize-title);
+  --spot-type-body: var(--spot-p-fontSize-body);
+  --spot-type-meta: var(--spot-p-fontSize-meta);
+  --spot-type-micro: var(--spot-p-fontSize-micro);
+  --spot-radii-xs: var(--spot-p-radius-xs);
+  --spot-radii-sm: var(--spot-p-radius-sm);
+  --spot-radii-md: var(--spot-p-radius-md);
+  --spot-radii-lg: var(--spot-p-radius-lg);
+  --spot-radii-xl: var(--spot-p-radius-xl);
+  --spot-radii-pill: var(--spot-p-radius-pill);
+  --spot-elevation-sm: var(--spot-p-shadow-smDark);
+  --spot-elevation-md: var(--spot-p-shadow-mdDark);
+  --spot-elevation-lg: var(--spot-p-shadow-lgDark);
 }
+
+</style>
+<style>
+/* Spot · 改稿台基础布局样式（全部变量统一由 kx/tokens.generated.css 编译提供，与宿主产品严格隔离） */
+/* 改稿台 · 视觉基础变量（与设计工作台 clean 皮肤 + Vercel 量表同源）
+   浅灰底 #FAFAFA、纯白 1px 细描边卡片、黑色主按钮 #171717、平滑圆角 8-10 / 12 / 16 */
+
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -135,7 +241,7 @@ html, body {
   background: var(--kx-canvas);
   color: var(--kx-ink);
   font-family: var(--font);
-  font-size: 14px;
+  font-size: var(--spot-type-title);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -160,7 +266,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   border: 1px solid var(--kx-hair-2);
   background: var(--kx-surface);
   color: var(--kx-ink);
-  font-size: 13px;
+  font-size: var(--spot-type-body);
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
@@ -197,7 +303,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .kx-btn-sm {
   height: 28px;
   padding: 0 10px;
-  font-size: 12px;
+  font-size: var(--spot-type-meta);
 }
 .kx-btn svg {
   width: 15px;
@@ -212,22 +318,18 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   min-width: 18px;
   height: 18px;
   padding: 0 4px;
-  border-radius: 4px;
+  border-radius: var(--spot-radii-xs);
   background: var(--kx-well);
   border: 1px solid var(--kx-hair);
   color: var(--kx-muted);
-  font-size: 11px;
+  font-size: var(--spot-type-micro);
   font-weight: 500;
   line-height: 1;
 }
 .kx-btn-primary .kx-kbd {
-  background: rgba(255, 255, 255, 0.16);
-  border-color: rgba(255, 255, 255, 0.22);
+  background: var(--spot-surface-panel);
+  border-color: var(--spot-text-onAccent);
   color: inherit;
-}
-:root[data-theme="dark"] .kx-btn-primary .kx-kbd {
-  background: rgba(0, 0, 0, 0.16);
-  border-color: rgba(0, 0, 0, 0.22);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -236,7 +338,6 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
     animation-duration: 0.01ms !important;
   }
 }
-
 </style>
 <style>
 /* 改稿台 · 顶栏、审阅画布工作台、语义吸附层与原位输入浮卡 */
@@ -278,7 +379,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   flex-shrink: 0;
 }
 .kx-page-name {
-  font-size: 13px;
+  font-size: var(--spot-type-body);
   font-weight: 600;
   color: var(--kx-ink);
   white-space: nowrap;
@@ -300,11 +401,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   gap: 5px;
   height: 26px;
   padding: 0 10px;
-  border-radius: 7px;
+  border-radius: var(--spot-radii-sm);
   border: none;
   background: transparent;
   color: var(--kx-muted);
-  font-size: 13px;
+  font-size: var(--spot-type-body);
   font-weight: 500;
   cursor: pointer;
   transition: background 140ms var(--ease), color 140ms var(--ease);
@@ -339,7 +440,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   border: 1px solid var(--kx-hair-2);
   background: var(--kx-surface);
   color: var(--kx-ink);
-  font-size: 13px;
+  font-size: var(--spot-type-body);
   font-weight: 500;
   cursor: pointer;
   transition: background 140ms var(--ease), border-color 140ms var(--ease);
@@ -420,7 +521,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   position: absolute;
   border: 1.5px solid var(--kx-snap);
   background: var(--kx-snap-bg);
-  border-radius: 8px;
+  border-radius: var(--spot-radii-md);
   pointer-events: none;
   display: none;
 }
@@ -433,10 +534,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   gap: 6px;
   height: 22px;
   padding: 0 8px;
-  border-radius: 6px;
+  border-radius: var(--spot-radii-sm);
   background: var(--kx-accent);
-  color: #ffffff;
-  font-size: 12px;
+  color: var(--spot-text-onAccent);
+  font-size: var(--spot-type-meta);
   font-weight: 500;
   white-space: nowrap;
   box-shadow: 0 2px 8px rgba(13, 153, 255, 0.24);
@@ -447,7 +548,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .kx-hover-tag small {
   opacity: 0.72;
   font-weight: 400;
-  font-size: 11px;
+  font-size: var(--spot-type-micro);
 }
 
 /* 拖框自由圈选 */
@@ -455,7 +556,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   position: absolute;
   border: 1.5px dashed var(--kx-snap);
   background: var(--kx-snap-bg);
-  border-radius: 8px;
+  border-radius: var(--spot-radii-md);
   pointer-events: none;
   display: none;
 }
@@ -464,7 +565,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .kx-focus-box {
   position: absolute;
   border: 1.5px solid var(--kx-snap);
-  border-radius: 10px;
+  border-radius: var(--spot-radii-md);
   pointer-events: none;
   transition: left 180ms var(--ease), top 180ms var(--ease), width 180ms var(--ease), height 180ms var(--ease);
 }
@@ -483,22 +584,22 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .kx-map-sec {
   position: absolute;
   border: 1.5px solid rgba(13, 153, 255, 0.55);
-  border-radius: 10px;
-  background: rgba(13, 153, 255, 0.03);
+  border-radius: var(--spot-radii-md);
+  background: color-mix(in srgb, var(--spot-status-selection) 4%, transparent);
 }
 :root[data-theme="dark"] .kx-map-sec {
-  border-color: rgba(56, 168, 255, 0.55);
-  background: rgba(56, 168, 255, 0.05);
+  border-color: color-mix(in srgb, var(--spot-status-selection) 55%, transparent);
+  background: color-mix(in srgb, var(--spot-status-selection) 6%, transparent);
 }
 .kx-map-sec > b {
   position: absolute;
   left: 6px;
   top: -11px;
   padding: 1px 7px;
-  border-radius: 5px;
+  border-radius: var(--spot-radii-xs);
   background: var(--kx-accent);
-  color: #ffffff;
-  font-size: 11px;
+  color: var(--spot-text-onAccent);
+  font-size: var(--spot-type-micro);
   font-weight: 500;
   white-space: nowrap;
 }
@@ -510,10 +611,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .kx-map-unit {
   position: absolute;
   border: 1px dashed rgba(13, 153, 255, 0.36);
-  border-radius: 8px;
+  border-radius: var(--spot-radii-md);
 }
 :root[data-theme="dark"] .kx-map-unit {
-  border-color: rgba(56, 168, 255, 0.38);
+  border-color: color-mix(in srgb, var(--spot-status-selection) 38%, transparent);
 }
 
 /* 画板上的意见编号图钉 */
@@ -525,8 +626,8 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   border-radius: 999px;
   border: 2px solid var(--kx-surface);
   background: var(--kx-accent);
-  color: #ffffff;
-  font-size: 12px;
+  color: var(--spot-text-onAccent);
+  font-size: var(--spot-type-meta);
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -548,10 +649,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   transform: scale(1.16);
   box-shadow: 0 0 0 3px var(--kx-hair-2), 0 3px 10px rgba(0, 0, 0, 0.22);
 }
-.kx-pin.is-ready { background: var(--kx-accent); color: #ffffff; }
-.kx-pin.is-working { background: var(--kx-muted); color: #ffffff; }
-.kx-pin.is-failed { background: var(--kx-danger); color: #ffffff; }
-.kx-pin.is-kept { background: var(--kx-ok); color: #ffffff; }
+.kx-pin.is-ready { background: var(--kx-accent); color: var(--spot-text-onAccent); }
+.kx-pin.is-working { background: var(--kx-muted); color: var(--spot-text-onAccent); }
+.kx-pin.is-failed { background: var(--kx-danger); color: var(--spot-text-onAccent); }
+.kx-pin.is-kept { background: var(--kx-ok); color: var(--spot-text-onAccent); }
 .kx-pin.is-reverted {
   background: var(--kx-surface);
   color: var(--kx-faint);
@@ -588,11 +689,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   gap: 4px;
   height: 24px;
   padding: 0 8px;
-  border-radius: 6px;
+  border-radius: var(--spot-radii-sm);
   border: 1px solid var(--kx-hair);
   background: var(--kx-well);
   color: var(--kx-ink);
-  font-size: 12px;
+  font-size: var(--spot-type-meta);
   font-weight: 500;
   cursor: pointer;
   max-width: 220px;
@@ -612,11 +713,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .kx-level-chip {
   height: 24px;
   padding: 0 8px;
-  border-radius: 6px;
+  border-radius: var(--spot-radii-sm);
   border: 1px solid var(--kx-hair);
   background: transparent;
   color: var(--kx-muted);
-  font-size: 12px;
+  font-size: var(--spot-type-meta);
   cursor: pointer;
 }
 .kx-level-chip.is-active {
@@ -633,16 +734,16 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   margin-bottom: 8px;
   padding: 2px;
   background: var(--kx-well);
-  border-radius: 8px;
+  border-radius: var(--spot-radii-md);
 }
 .kx-sib-btn {
   flex: 1;
   height: 24px;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--spot-radii-sm);
   background: transparent;
   color: var(--kx-muted);
-  font-size: 12px;
+  font-size: var(--spot-type-meta);
   font-weight: 500;
   cursor: pointer;
 }
@@ -661,7 +762,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   border-radius: var(--r-md);
   background: var(--kx-surface);
   color: var(--kx-ink);
-  font-size: 13px;
+  font-size: var(--spot-type-body);
   line-height: 1.5;
   padding: 8px 10px;
   outline: none;
@@ -692,7 +793,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .kx-img-thumb {
   width: 40px;
   height: 30px;
-  border-radius: 5px;
+  border-radius: var(--spot-radii-xs);
   object-fit: cover;
   border: 1px solid var(--kx-hair);
   flex-shrink: 0;
@@ -700,7 +801,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .kx-img-name {
   flex: 1;
   min-width: 0;
-  font-size: 12px;
+  font-size: var(--spot-type-meta);
   color: var(--kx-ink-2);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -713,11 +814,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .kx-img-mode {
   flex: 1;
   height: 24px;
-  border-radius: 6px;
+  border-radius: var(--spot-radii-sm);
   border: 1px solid var(--kx-hair);
   background: var(--kx-surface);
   color: var(--kx-muted);
-  font-size: 12px;
+  font-size: var(--spot-type-meta);
   cursor: pointer;
 }
 .kx-img-mode.is-active {
@@ -770,7 +871,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   transform: translateX(-50%) translateY(-6px);
   background: var(--kx-primary);
   color: var(--kx-on-primary);
-  font-size: 13px;
+  font-size: var(--spot-type-body);
   padding: 7px 14px;
   border-radius: var(--r-pill);
   box-shadow: var(--shadow-pop);
@@ -872,7 +973,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   min-width: 0;
 }
 .kx-rail-title {
-  font-size: 14px;
+  font-size: var(--spot-type-title);
   font-weight: 600;
   color: var(--kx-ink);
   margin: 0;
@@ -880,11 +981,11 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 .kx-round-select {
   height: 26px;
   padding: 0 8px;
-  border-radius: 6px;
+  border-radius: var(--spot-radii-sm);
   border: 1px solid var(--kx-hair-2);
   background: var(--kx-surface);
   color: var(--kx-ink);
-  font-size: 12px;
+  font-size: var(--spot-type-meta);
   font-weight: 500;
   cursor: pointer;
 }
@@ -904,7 +1005,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   padding: 40px 16px;
   text-align: center;
   color: var(--kx-faint);
-  font-size: 13px;
+  font-size: var(--spot-type-body);
   line-height: 1.6;
 }
 
@@ -912,7 +1013,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: var(--spot-type-meta);
   font-weight: 500;
   color: var(--kx-faint);
   margin-bottom: 6px;
@@ -952,7 +1053,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   border-radius: 999px;
   background: var(--kx-primary);
   color: var(--kx-on-primary);
-  font-size: 11px;
+  font-size: var(--spot-type-micro);
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -960,10 +1061,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   flex-shrink: 0;
   margin-top: 1px;
 }
-.kx-badge.is-ready { background: var(--kx-accent); color: #ffffff; }
-.kx-badge.is-working { background: var(--kx-muted); color: #ffffff; }
-.kx-badge.is-failed { background: var(--kx-danger); color: #ffffff; }
-.kx-badge.is-kept { background: var(--kx-ok); color: #ffffff; }
+.kx-badge.is-ready { background: var(--kx-accent); color: var(--spot-text-onAccent); }
+.kx-badge.is-working { background: var(--kx-muted); color: var(--spot-text-onAccent); }
+.kx-badge.is-failed { background: var(--kx-danger); color: var(--spot-text-onAccent); }
+.kx-badge.is-kept { background: var(--kx-ok); color: var(--spot-text-onAccent); }
 .kx-badge.is-reverted {
   background: var(--kx-well);
   color: var(--kx-faint);
@@ -981,14 +1082,14 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   gap: 6px;
 }
 .kx-item-scope {
-  font-size: 12px;
+  font-size: var(--spot-type-meta);
   color: var(--kx-faint);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .kx-item-ver-tag {
-  font-size: 11px;
+  font-size: var(--spot-type-micro);
   font-weight: 500;
   padding: 1px 6px;
   border-radius: 999px;
@@ -997,7 +1098,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   flex-shrink: 0;
 }
 .kx-item-text {
-  font-size: 13px;
+  font-size: var(--spot-type-body);
   color: var(--kx-ink);
   line-height: 1.45;
   margin-top: 2px;
@@ -1009,7 +1110,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 12px;
+  font-size: var(--spot-type-meta);
   color: var(--kx-muted);
 }
 .kx-step-l {
@@ -1038,7 +1139,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 }
 
 .kx-ai-why {
-  font-size: 13px;
+  font-size: var(--spot-type-body);
   color: var(--kx-ink-2);
   line-height: 1.5;
 }
@@ -1049,17 +1150,17 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   align-items: center;
   gap: 6px;
   padding: 4px 8px 4px 5px;
-  border-radius: 7px;
+  border-radius: var(--spot-radii-sm);
   background: var(--kx-surface);
   border: 1px solid var(--kx-hair);
-  font-size: 12px;
+  font-size: var(--spot-type-meta);
   color: var(--kx-muted);
   width: fit-content;
 }
 .kx-attach-chip img {
   width: 24px;
   height: 18px;
-  border-radius: 4px;
+  border-radius: var(--spot-radii-xs);
   object-fit: cover;
 }
 
@@ -1068,7 +1169,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: var(--spot-type-meta);
   color: var(--kx-ok);
   font-weight: 500;
 }
@@ -1090,7 +1191,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: var(--spot-type-meta);
   font-weight: 600;
   color: var(--kx-danger);
 }
@@ -1100,7 +1201,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   flex-shrink: 0;
 }
 .kx-fail-reason {
-  font-size: 12px;
+  font-size: var(--spot-type-meta);
   color: var(--kx-ink-2);
   line-height: 1.45;
 }
@@ -1124,10 +1225,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   flex: 1;
   height: 26px;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--spot-radii-sm);
   background: transparent;
   color: var(--kx-muted);
-  font-size: 12px;
+  font-size: var(--spot-type-meta);
   font-weight: 500;
   cursor: pointer;
   transition: background 140ms var(--ease), color 140ms var(--ease);
@@ -1167,7 +1268,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   border: 1px solid var(--kx-hair-2);
   background: var(--kx-surface);
   color: var(--kx-ink);
-  font-size: 12px;
+  font-size: var(--spot-type-meta);
   outline: none;
 }
 .kx-followup input:focus {
@@ -1179,7 +1280,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: var(--spot-type-meta);
   color: var(--kx-muted);
 }
 
@@ -1195,7 +1296,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   flex-shrink: 0;
 }
 .kx-rail-summary {
-  font-size: 13px;
+  font-size: var(--spot-type-body);
   color: var(--kx-ink-2);
   font-weight: 500;
 }
@@ -1209,7 +1310,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   padding: 9px 11px;
   border-radius: var(--r-sm);
   background: var(--kx-well);
-  font-size: 12px;
+  font-size: var(--spot-type-meta);
   color: var(--kx-muted);
   display: flex;
   align-items: center;
@@ -2197,7 +2298,7 @@ KX.copy = {
     title: '审阅与验收',
     currentRound: function (n) { return '第 ' + n + ' 轮（当前）'; },
     pastRound: function (n) { return '第 ' + n + ' 轮记录'; },
-    empty: '按 B 切到「圈一块」，点击页面任意区域即可原地记下修改意见。',
+    empty: '按 B 圈一块，点页面记下修改意见。',
     groups: {
       review: '等你看',
       working: '在改',
@@ -2230,22 +2331,22 @@ KX.copy = {
   fail: {
     outside: {
       title: '动了框外区块',
-      desc: function (what) { return '检查发现改动越界，' + what + '。已自动还原，原页面不受影响。'; }
+      desc: function (what) { return '动了框外的' + what + '，已还原。'; }
     },
     corrupt: {
       title: '改坏了原版',
-      desc: function () { return '这次修改覆盖了原版节点，未按增量版本写入。已自动恢复原版。'; }
+      desc: function () { return '覆盖了原版内容，已恢复。'; }
     },
     noversion: {
       title: '未生成新版本',
-      desc: function () { return 'AI 执行结束，但未产出有效的新版本改动，页面内容未发生变化。'; }
+      desc: function () { return '没有改出新版本，页面没变。'; }
     }
   },
   notice: {
     overlap: function (no) { return '这一块和第 ' + no + ' 条重叠，先看完第 ' + no + ' 条再圈'; },
     undone: '已撤回上一次判断',
     withdrawn: '已撤回至待交草稿',
-    archived: function (n) { return '第 ' + n + ' 轮已归档，可随时在审阅栏顶部回看'; }
+    archived: function (n) { return '第 ' + n + ' 轮已收好'; }
   }
 };
 
@@ -2888,8 +2989,8 @@ KX.icons = {
         });
         return {
           why: verNum === 1
-            ? '把第 7 页缺测试结果的格子改得更明确：标出页码与缺失项，并在进度旁写明还差 1 页。'
-            : '收掉多余的黄色小标，保留克制的两行提示，让画面更安静。'
+            ? '标出了第 7 页缺测试结果，进度旁标明还差 1 页。'
+            : '去掉黄色小标，保留两行提示。'
         };
       }
     },
@@ -2918,8 +3019,8 @@ KX.icons = {
         });
         return {
           why: verNum === 1
-            ? '把「补上测试结果」收紧为单行轻量提示条，不再和左侧作品集大卡抢主视觉，点击可展开输入。'
-            : '进一步精简提示文案，右侧改为「去写一句 →」轻引导。'
+            ? '收成单行提示条，点开可输入。'
+            : '精简了提示文案。'
         };
       }
     },
@@ -2940,7 +3041,7 @@ KX.icons = {
             if (wrap) wrap.classList.remove('is-contain');
           });
           return {
-            why: '已按「直接替换」把选中的 ' + count + ' 张配图换成了你提供的图片，保留原有比例与圆角。'
+            why: '已替换选中的 ' + count + ' 张图。'
           };
         }
         if (n.imgUrl && n.imgMode === 'ref') {
@@ -2949,7 +3050,7 @@ KX.icons = {
             if (card) card.classList.add('is-editorial');
           });
           return {
-            why: '已按「只当参考」对齐了你给的参考图质感：统一 ' + count + ' 张收藏卡的内边距画框与细描边。'
+            why: '已按参考图统一 ' + count + ' 张卡的留白与描边。'
           };
         }
         clones.forEach(function (el) {
@@ -2957,7 +3058,7 @@ KX.icons = {
           if (card) card.classList.add('is-editorial');
         });
         return {
-          why: '统一了选中 ' + count + ' 张收藏配图卡的画框留白和描边层次，和上方作品集卡片更协调。'
+          why: '统一了选中 ' + count + ' 张卡的留白与描边。'
         };
       }
     },
@@ -2974,12 +3075,23 @@ KX.icons = {
         if (navBtn) navBtn.textContent = '求职中';
       },
       run: function (clones, n) {
+        var dsNote = '';
         clones.forEach(function (el) {
           var btn = findIn(el, '.zz-text-btn, .zz-pf-btn');
-          if (btn) btn.textContent = btn.classList.contains('zz-pf-btn') ? '逐页查看' : '开始阅读';
+          if (btn) {
+            btn.textContent = btn.classList.contains('zz-pf-btn') ? '逐页查看' : '开始阅读';
+            if (window.__spotCheckRules) {
+              var chk = window.__spotCheckRules({ background: '#2563EB', borderRadiusPx: 6, fontSizePx: 18 });
+              if (chk.violations.length) {
+                btn.style.background = 'var(--gl-action-primary-bg, #17181a)';
+                btn.style.borderRadius = '9999px';
+                dsNote = '，并按 Glimmer 规范修正了样式。';
+              }
+            }
+          }
         });
         return {
-          why: '已把操作按钮文案改成更明确的行动词，且严格限定在当前卡片内。'
+          why: '已改成更明确的按钮文案' + (dsNote || '。')
         };
       }
     },
@@ -2997,7 +3109,7 @@ KX.icons = {
           if (sub) sub.textContent = '共 3482 条 · 后台持续整理中';
         });
         return {
-          why: '以增量版本更新了后台续读状态说明，原版节点保持完整。'
+          why: '更新了后台续读状态，原版未动。'
         };
       }
     },
@@ -3015,7 +3127,7 @@ KX.icons = {
           if (span) span.textContent = '下午好，纯。作品集还差 1 页就能定稿。';
         });
         return {
-          why: '把问候语改成直接指向今天最关键的一件事：作品集还差 1 页。'
+          why: '问候语改为直接提示还差 1 页。'
         };
       }
     }
@@ -3041,7 +3153,7 @@ KX.icons = {
           el.style.padding = el.style.padding || '6px 8px';
         }
       });
-      return { why: '已按你的说明调整了这一块的视觉层级与排版细节。' };
+      return { why: '已按说明调整这一块。' };
     }
   };
 
@@ -3358,7 +3470,7 @@ KX.icons = {
         return;
       }
       if (act === 'sample-img') {
-        popoverCtx.imgUrl = window.__vfsURL ? window.__vfsURL('site/img/goal-ux.jpg') : 'site/img/goal-ux.jpg';
+        popoverCtx.imgUrl = 'site/img/goal-ux.jpg';
         popoverCtx.imgName = '柏林工作台实拍.jpg';
         popoverCtx.imgMode = popoverCtx.imgMode || 'replace';
         renderPopover();
@@ -4251,6 +4363,338 @@ KX.start({
     }
   ]
 });
+</script>
+<script>
+/* Spot · 目标产品设计规范校验引擎 + 双系统隔离工作台
+   支持真实加载 Glimmer rules.json（v1.0 或由 Riff 演进发布的 v1.1），
+   在 AI 修改选区后同时核验「框外范围保护」与「框内设计系统合规」，并支持一键按推荐 Token 修正。 */
+(() => {
+  const SHARED_KEY = 'chong_ds_glimmer_rules';
+  const DEFAULT_GLIMMER_RULES = {
+    productId: 'glimmer',
+    productName: 'Glimmer · 藏藏',
+    version: '1.0.0',
+    source: 'Glimmer design-system/contracts/rules.json',
+    rules: [
+      { id: 'GL-R01', title: '把颜色留给内容，主动作固定无彩色', severity: 'error', allowedPrimary: ['#000000', '#171717', '#ffffff'], recommendedToken: '--gl-action-primary-bg' },
+      { id: 'GL-R02', title: '六档同心圆角硬分档', severity: 'error', allowedRadiiPx: [0, 4, 8, 12, 16, 22, 32, 999, 9999], recommendedToken: '--gl-radii-pill / --gl-radii-md' },
+      { id: 'GL-R03', title: '浮层工具不遮挡主体阅读区', severity: 'warning', note: '待 Riff 细化：短输入是否允许贴边', recommendedToken: '--gl-surface-glass' },
+      { id: 'GL-R04', title: '缺事实处必须留白槽位，禁止编造数字', severity: 'error', recommendedToken: '--gl-surface-gapTint' },
+      { id: 'GL-R05', title: '六档光学字阶，禁止野生字号', severity: 'error', allowedFontSizesPx: [13, 15, 17, 20, 28, 40], recommendedToken: '--gl-type-control (15px)' }
+    ]
+  };
+
+  function loadTargetRules() {
+    try {
+      const raw = localStorage.getItem(SHARED_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return DEFAULT_GLIMMER_RULES;
+  }
+
+  function validateTargetPatch(patch, rulesObj) {
+    const violations = [];
+    const r01 = (rulesObj.rules || []).find(r => r.id === 'GL-R01');
+    const r02 = (rulesObj.rules || []).find(r => r.id === 'GL-R02');
+    const r05 = (rulesObj.rules || []).find(r => r.id === 'GL-R05');
+
+    if (r01 && patch.background && !['#000000', '#171717', '#ffffff', 'var(--gl-action-primary-bg)'].includes(patch.background.toLowerCase())) {
+      violations.push({
+        ruleId: 'GL-R01',
+        title: r01.title,
+        found: `background: ${patch.background}`,
+        reason: '主动作按钮使用了规范外的蓝色',
+        fix: 'var(--gl-action-primary-bg) (#171717)'
+      });
+    }
+    if (r02 && typeof patch.borderRadiusPx === 'number' && ![0, 4, 8, 12, 16, 22, 32, 999, 9999].includes(patch.borderRadiusPx)) {
+      violations.push({
+        ruleId: 'GL-R02',
+        title: r02.title,
+        found: `border-radius: ${patch.borderRadiusPx}px`,
+        reason: `${patch.borderRadiusPx}px 不在圆角分档内`,
+        fix: 'var(--gl-radii-pill) (9999px)'
+      });
+    }
+    if (r05 && typeof patch.fontSizePx === 'number' && ![13, 15, 17, 20, 28, 40].includes(patch.fontSizePx)) {
+      violations.push({
+        ruleId: 'GL-R05',
+        title: r05.title,
+        found: `font-size: ${patch.fontSizePx}px`,
+        reason: `${patch.fontSizePx}px 不在字号分档内`,
+        fix: 'var(--gl-type-control) (15px)'
+      });
+    }
+    return violations;
+  }
+
+  const style = document.createElement('style');
+  style.textContent = `
+    .sp-ds-btn {
+      height: 28px; padding: 0 10px; border-radius: var(--spot-radii-pill);
+      border: 1px solid var(--spot-border-strong); background: var(--spot-surface-panel);
+      color: var(--spot-text-primary); font: 500 var(--spot-type-meta)/1 var(--spot-p-font-sans);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; margin-left: 8px;
+    }
+    .sp-ds-btn:hover { background: var(--spot-surface-subtle); }
+    .sp-ds-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--spot-status-success); }
+    .sp-ds-modal {
+      position: fixed; inset: 0; z-index: 9999; display: none; flex-direction: column;
+      background: var(--spot-surface-canvas); color: var(--spot-text-primary);
+      font-family: var(--spot-p-font-sans); font-size: var(--spot-type-body);
+    }
+    .sp-ds-modal.open { display: flex; }
+    .sp-ds-head {
+      height: 56px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between;
+      background: var(--spot-surface-panel); border-bottom: 1px solid var(--spot-border-subtle);
+    }
+    .sp-ds-tabs { display: inline-flex; gap: 4px; padding: 3px; border-radius: var(--spot-radii-pill); background: var(--spot-surface-subtle); }
+    .sp-ds-tab {
+      height: 28px; padding: 0 12px; border: 0; border-radius: var(--spot-radii-pill);
+      background: transparent; color: var(--spot-text-secondary); font-size: var(--spot-type-meta); cursor: pointer;
+    }
+    .sp-ds-tab.on { background: var(--spot-surface-panel); color: var(--spot-text-primary); font-weight: 500; box-shadow: var(--spot-elevation-sm); }
+    .sp-ds-body { flex: 1; overflow-y: auto; padding: 28px 36px 56px; }
+    .sp-ds-wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+    .sp-card {
+      padding: 20px; border-radius: var(--spot-radii-lg);
+      background: var(--spot-surface-panel); border: 1px solid var(--spot-border-subtle);
+    }
+    .sp-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+    .sp-badge {
+      display: inline-flex; align-items: center; height: 22px; padding: 0 8px;
+      border-radius: var(--spot-radii-pill); font-size: var(--spot-type-micro); font-weight: 500;
+    }
+    .sp-badge.ok { background: var(--spot-status-successSoft); color: var(--spot-status-success); }
+    .sp-badge.err { background: var(--spot-status-dangerSoft); color: var(--spot-status-danger); }
+    .sp-badge.info { background: var(--spot-status-selectionSoft); color: var(--spot-status-selection); }
+    .sp-demo-stage {
+      padding: 22px; border-radius: var(--spot-radii-lg); background: var(--spot-surface-subtle);
+      border: 1px dashed var(--spot-status-selection); display: flex; flex-direction: column; gap: 14px;
+    }
+    .sp-v-item {
+      padding: 12px 14px; border-radius: var(--spot-radii-md);
+      background: var(--spot-status-dangerSoft); border: 1px solid color-mix(in srgb, var(--spot-status-danger) 24%, transparent);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .sp-v-item.fixed {
+      background: var(--spot-status-successSoft); border-color: color-mix(in srgb, var(--spot-status-success) 24%, transparent);
+    }
+    .sp-mono { font-family: var(--spot-p-font-mono); font-size: var(--spot-type-micro); }
+    .sp-act {
+      height: 32px; padding: 0 14px; border-radius: var(--spot-radii-md);
+      border: 1px solid var(--spot-border-strong); background: var(--spot-surface-panel);
+      color: var(--spot-text-primary); font-size: var(--spot-type-meta); font-weight: 500; cursor: pointer;
+    }
+    .sp-act.pri { background: var(--spot-action-primary-bg); color: var(--spot-action-primary-fg); border-color: transparent; }
+  `;
+  document.head.appendChild(style);
+
+  const st = {
+    open: new URLSearchParams(location.search).get('ds') === '1' || window.__SPOT_DS_STANDALONE__ === true,
+    tab: 'validator',
+    targetRules: loadTargetRules(),
+    step: 'violation', // 'violation' | 'fixed' | 'accepted'
+    aiPatch: { background: '#2563EB', borderRadiusPx: 6, fontSizePx: 18, label: '交给你' }
+  };
+
+  const modal = document.createElement('div');
+  modal.className = 'sp-ds-modal';
+  document.body.appendChild(modal);
+
+  // Mount trigger inside Spot topbar cleanly
+  const mountTrigger = () => {
+    if (window.__SPOT_DS_STANDALONE__) return;
+    const barRight = document.querySelector('.kx-bar-right') || document.querySelector('.kx-bar-left');
+    if (barRight && !document.getElementById('sp-ds-open')) {
+      const btn = document.createElement('button');
+      btn.id = 'sp-ds-open';
+      btn.type = 'button';
+      btn.className = 'sp-ds-btn';
+      btn.innerHTML = `<i class="sp-ds-dot"></i><span>规范校验</span>`;
+      btn.onclick = () => { st.targetRules = loadTargetRules(); st.open = true; render(); };
+      barRight.appendChild(btn);
+    }
+  };
+
+  function renderValidatorTab() {
+    const violations = st.step === 'violation' ? validateTargetPatch(st.aiPatch, st.targetRules) : [];
+    const curBtnStyle = st.step === 'violation'
+      ? `background:${st.aiPatch.background};color:#ffffff;border-radius:${st.aiPatch.borderRadiusPx}px;font-size:${st.aiPatch.fontSizePx}px;height:40px;padding:0 22px;border:0;font-weight:500;`
+      : `background:#171717;color:#ffffff;border-radius:9999px;font-size:15px;height:40px;padding:0 22px;border:0;font-weight:500;`;
+
+    return `
+      <div class="sp-card" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:8px">
+          <strong>当前规范：${st.targetRules.productName || 'Glimmer'}</strong>
+          <span class="sp-badge info">v${st.targetRules.version}</span>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="sp-act" data-act="sync-riff">同步 Riff 规则</button>
+          <button class="sp-act" data-act="reset-demo">重置</button>
+        </div>
+      </div>
+
+      <div class="sp-grid-2">
+        <div class="sp-card" style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong>选区预览</strong>
+            <span class="sp-badge ok">框外 184 处未动</span>
+          </div>
+          <div class="sp-demo-stage">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span class="sp-mono" style="color:var(--spot-status-selection)">TaskCard / primaryAction</span>
+              <span class="sp-badge ${st.step === 'violation' ? 'err' : 'ok'}">${st.step === 'violation' ? '3 项不符' : st.step === 'fixed' ? '已修正' : '已留下'}</span>
+            </div>
+            <div style="padding:18px;border-radius:16px;background:#ffffff;color:#171717;border:1px solid rgba(0,0,0,0.08)">
+              <div style="font-size:17px;font-weight:600;margin-bottom:4px">英文作品集</div>
+              <div style="font-size:13px;color:rgba(60,60,67,0.72);margin-bottom:14px">做好了 7 页，等你补一句真实测试结果</div>
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <button type="button" style="${curBtnStyle}">${st.aiPatch.label}</button>
+                <span class="sp-mono" style="color:#666">
+                  ${st.step === 'violation' ? '#2563EB · 6px · 18px' : 'primary-bg · pill · 15px'}
+                </span>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:flex-end">
+              ${st.step === 'violation'
+                ? `<button class="sp-act pri" data-act="autofix">按 Token 修正</button>`
+                : st.step === 'fixed'
+                  ? `<button class="sp-act pri" data-act="accept">留下这一版</button><button class="sp-act" data-act="reset-demo">看修正前</button>`
+                  : `<span class="sp-badge ok">已留下</span>`}
+            </div>
+          </div>
+        </div>
+
+        <div class="sp-card" style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong>样式检查</strong>
+            <span class="sp-mono">${violations.length} 项不符</span>
+          </div>
+          ${st.step === 'violation' ? violations.map(v => `
+            <div class="sp-v-item">
+              <div style="display:flex;justify-content:space-between">
+                <strong>${v.ruleId} · ${v.title}</strong>
+                <span class="sp-mono" style="color:var(--spot-status-danger)">${v.found}</span>
+              </div>
+              <div style="font-size:var(--spot-type-meta);color:var(--spot-text-secondary)">${v.reason}</div>
+              <div class="sp-mono" style="color:var(--spot-text-primary)">修正为 ${v.fix}</div>
+            </div>
+          `).join('') : `
+            <div class="sp-v-item fixed">
+              <strong>GL-R01 / GL-R02 / GL-R05 已通过</strong>
+              <div style="font-size:var(--spot-type-meta);color:var(--spot-text-secondary)">
+                已按 Glimmer Token 修正背景、圆角与字号。
+              </div>
+            </div>
+          `}
+          <div style="border-top:1px solid var(--spot-border-subtle);padding-top:12px">
+            <div style="font-size:var(--spot-type-meta);font-weight:600;margin-bottom:6px">生效规则（v${st.targetRules.version}）</div>
+            ${(st.targetRules.rules || []).map(r => `
+              <div style="font-size:var(--spot-type-meta);color:var(--spot-text-secondary);padding:3px 0">
+                <span class="sp-mono" style="color:var(--spot-text-primary)">${r.id}</span> ${r.title}${r.updatedIn ? ` <span class="sp-badge info">${r.updatedIn}</span>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderSystemTab() {
+    const swatches = [
+      ['--spot-surface-canvas', '审阅底板'],
+      ['--spot-surface-panel', '工具浮卡与侧栏'],
+      ['--spot-action-primary-bg', '主确认按钮'],
+      ['--spot-status-selection', '选区吸附蓝'],
+      ['--spot-status-success', '验收通过绿'],
+      ['--spot-status-warning', '规范提醒琥珀'],
+      ['--spot-status-danger', '越界拦截红']
+    ];
+    return `
+      <div class="sp-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <strong>Spot 工具层变量（--spot-*）</strong>
+          <span class="sp-badge ok">WCAG 8/8</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px">
+          ${swatches.map(([v, label]) => `
+            <div style="padding:10px;border-radius:var(--spot-radii-md);border:1px solid var(--spot-border-subtle);background:var(--spot-surface-canvas)">
+              <div style="height:36px;border-radius:var(--spot-radii-sm);background:var(${v});border:1px solid var(--spot-border-subtle);margin-bottom:8px"></div>
+              <div class="sp-mono">${v}</div>
+              <div style="font-size:var(--spot-type-micro);color:var(--spot-text-secondary)">${label}</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="sp-card">
+        <p style="margin:0;color:var(--spot-text-secondary);line-height:1.6">
+          工具层变量（<code>--spot-*</code>）与目标产品规则（<code>rules.json</code>）分开加载，互不覆盖。
+        </p>
+      </div>
+    `;
+  }
+
+  function render() {
+    modal.classList.toggle('open', st.open);
+    if (!st.open) return;
+    modal.innerHTML = `
+      <header class="sp-ds-head">
+        <div style="display:flex;align-items:center;gap:10px">
+          <strong>Spot · 规范校验</strong>
+        </div>
+        <div class="sp-ds-tabs">
+          <button class="sp-ds-tab ${st.tab === 'validator' ? 'on' : ''}" data-tab="validator">规范校验</button>
+          <button class="sp-ds-tab ${st.tab === 'system' ? 'on' : ''}" data-tab="system">工具层变量</button>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="sp-act" data-act="theme">切换浅/深</button>
+          ${window.__SPOT_DS_STANDALONE__ ? '' : '<button class="sp-act pri" data-act="close">回到改稿台</button>'}
+        </div>
+      </header>
+      <main class="sp-ds-body"><div class="sp-ds-wrap">${st.tab === 'validator' ? renderValidatorTab() : renderSystemTab()}</div></main>
+    `;
+    modal.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { st.tab = b.dataset.tab; render(); });
+    const byAct = (a) => modal.querySelector(`[data-act="${a}"]`);
+    if (byAct('close')) byAct('close').onclick = () => { st.open = false; render(); };
+    if (byAct('theme')) byAct('theme').onclick = () => {
+      if (document.documentElement.dataset.theme === 'dark') delete document.documentElement.dataset.theme;
+      else document.documentElement.dataset.theme = 'dark';
+      render();
+    };
+    if (byAct('autofix')) byAct('autofix').onclick = () => { st.step = 'fixed'; render(); };
+    if (byAct('accept')) byAct('accept').onclick = () => { st.step = 'accepted'; render(); };
+    if (byAct('reset-demo')) byAct('reset-demo').onclick = () => { st.step = 'violation'; render(); };
+    if (byAct('sync-riff')) byAct('sync-riff').onclick = () => {
+      const fresh = loadTargetRules();
+      if (fresh.version === '1.0.0') {
+        // 如果 Riff 尚未在同浏览器发布，提供内置 v1.1 演示载入
+        st.targetRules = {
+          ...DEFAULT_GLIMMER_RULES,
+          version: '1.1.0',
+          source: 'Riff 规则裁决发布（v1.0.0 → v1.1.0）',
+          rules: DEFAULT_GLIMMER_RULES.rules.map(r => r.id === 'GL-R03'
+            ? { ...r, title: '短输入贴边，长回复进侧栏（细化版）', severity: 'error', updatedIn: 'v1.1.0' }
+            : r)
+        };
+      } else {
+        st.targetRules = fresh;
+      }
+      render();
+    };
+  }
+
+  window.addEventListener('DOMContentLoaded', () => { mountTrigger(); if (st.open) render(); });
+  if (document.readyState !== 'loading') { mountTrigger(); if (st.open) render(); }
+  // Expose rule validator so Spot's main agent flow can run real design-system checks inline
+  window.__spotCheckRules = (patch) => {
+    const rules = loadTargetRules();
+    const violations = validateTargetPatch(patch, rules);
+    return { version: rules.version || '1.0.0', productName: rules.productName || 'Glimmer', violations };
+  };
+  window.__spotOpenDS = (tab) => { if (tab) st.tab = tab; st.targetRules = loadTargetRules(); st.open = true; render(); };
+})();
+
 </script>
 </body>
 </html>
