@@ -36,7 +36,7 @@
 </script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>改稿台 · 藏藏 · 今天</title>
+<title>Spot · Glimmer · 今天</title>
 <style>
 /* ==========================================================================
    Spot · 改稿台 · Design Tokens (自动编译产物，勿直接手改)
@@ -2041,7 +2041,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
   <header class="kx-topbar" id="kx-topbar">
     <div class="kx-bar-left">
       <i class="kx-live-dot" aria-hidden="true"></i>
-      <span class="kx-page-name">藏藏 · 今天</span>
+      <span class="kx-page-name">Glimmer · 今天</span>
     </div>
 
     <div class="kx-seg" role="tablist" aria-label="审阅模式">
@@ -2287,7 +2287,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible {
 /* 改稿台 · 文案字典（纯 C 端干净文案，无内部黑话） */
 window.KX = window.KX || {};
 KX.copy = {
-  pageTitle: '藏藏 · 今天',
+  pageTitle: 'Glimmer · 今天',
   modes: {
     browse: '浏览',
     pick: '圈一块',
@@ -4676,7 +4676,7 @@ KX.start({
         </div>
         <div style="display:flex;gap:8px">
           <button class="sp-act" data-act="theme">切换浅/深</button>
-          ${window.__SPOT_DS_STANDALONE__ ? '' : '<button class="sp-act pri" data-act="close">回到改稿台</button>'}
+          ${window.__SPOT_DS_STANDALONE__ ? '' : '<button class="sp-act pri" data-act="close">回到 Spot</button>'}
         </div>
       </header>
       <main class="sp-ds-body"><div class="sp-ds-wrap">${st.tab === 'validator' ? renderValidatorTab() : renderSystemTab()}</div></main>
